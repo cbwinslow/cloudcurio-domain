@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { Menu, Package, BookOpen, Search, Database, Settings, BarChart3, User, Cloud } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-selector';
+import { Menu, Package, BookOpen, Search, Database, Settings, BarChart3, User, Cloud, Cpu } from 'lucide-react';
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,7 +30,9 @@ export function Navigation() {
     <header className="border-b">
       <div className="container flex h-16 items-center justify-between px-4">
         <div className="flex items-center">
-          <Link href="/" className="text-xl font-bold">
+          <Link href="/" className="text-xl font-bold flex items-center gap-2">
+            <Cloud className="h-6 w-6 text-blue-500" />
+            <Cpu className="h-6 w-6 text-green-500" />
             CloudCurio.cc
           </Link>
         </div>
