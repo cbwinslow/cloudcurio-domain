@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
-import { Menu, Package, BookOpen, Search, Database, Settings } from 'lucide-react';
+import { Menu, Package, BookOpen, Search, Database, Settings, BarChart3, User } from 'lucide-react';
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,11 +15,13 @@ export function Navigation() {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const navItems = [
+    { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
     { name: 'Blog', href: '/blog', icon: BookOpen },
     { name: 'Research', href: '/tools/research', icon: Search },
     { name: 'Crawler', href: '/tools/crawler', icon: Package },
     { name: 'Knowledge Base', href: '/knowledge-base', icon: Database },
     { name: 'API Keys', href: '/api-keys', icon: Settings },
+    { name: 'Settings', href: '/settings', icon: User },
   ];
 
   return (

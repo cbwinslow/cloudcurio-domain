@@ -1,23 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
-import { Pool } from 'pg';
-
-// Type definitions for external database connections
-type ExternalDBConfig = {
-  id: string;
-  userId: string;
-  name: string;
-  type: 'postgresql' | 'mysql' | 'mongodb';
-  connectionString: string;
-  host: string;
-  port: number;
-  database: string;
-  username: string;
-  password: string;
-  ssl?: boolean;
-  createdAt: string;
-  lastConnected?: string;
-  status: 'active' | 'inactive' | 'error';
-};
+import { 
+  ExternalDBConfig, 
+  DatabaseProviderFactory,
+  DatabaseProvider
+} from './providers';
 
 // Service for managing external database connections
 export class ExternalDBService {
@@ -73,26 +59,11 @@ export class ExternalDBService {
     }
   }
 
-  // Validate connection to external database
+  // Validate connection to external database using the appropriate provider
   static async validateConnection(config: ExternalDBConfig): Promise<boolean> {
     try {
-      // For PostgreSQL
-      if (config.type === 'postgresql') {
-        const pool = new Pool({
-          connectionString: config.connectionString
-        });
-        
-        const client = await pool.connect();
-        await client.query('SELECT 1');
-        client.release();
-        await pool.end();
-        return true;
-      }
-      
-      // Add validation for other database types as needed
-      // MySQL, MongoDB, etc.
-      
-      return false;
+      const provider: DatabaseProvider = DatabaseProviderFactory.getProvider(config.type);
+      return await provider.validateConnection(config);
     } catch (error) {
       console.error('Error validating external DB connection:', error);
       return false;
@@ -155,6 +126,32 @@ export class ExternalDBService {
 
     if (error) {
       console.error('Error removing external DB connection:', error);
+      throw error;
+    }
+  }
+
+  // Execute query on external database
+  static async executeQuery(connectionId: string, userId: string, query: string, params?: any[]): Promise<any[]> {
+    // First, get the connection details
+    const { data, error } = await this.supabase
+      .from('external_dbs')
+      .select('*')
+      .eq('id', connectionId)
+      .eq('user_id', userId)
+      .single();
+
+    if (error || !data) {
+      console.error('Error fetching connection for query execution:', error);
+      throw new Error('Connection not found or unauthorized');
+    }
+
+    const config = data as ExternalDBConfig;
+    
+    try {
+      const provider: DatabaseProvider = DatabaseProviderFactory.getProvider(config.type);
+      return await provider.executeQuery(config, query, params);
+    } catch (error) {
+      console.error('Error executing query on external database:', error);
       throw error;
     }
   }

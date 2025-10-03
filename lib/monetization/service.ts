@@ -22,9 +22,9 @@ export class MonetizationService {
   }
 
   // Record API usage for billing purposes
-  static async recordUsage(userId: string, provider: string, service: string, cost: number, tokens: number) {
-    const platformFee = this.calculatePlatformFee(provider, cost);
-    const totalCost = cost + platformFee;
+  static async recordUsage(userId: string, provider: string, service: string, baseCost: number, tokensUsed: number, metadata?: Record<string, any>) {
+    const platformFee = this.calculatePlatformFee(provider, baseCost);
+    const totalCost = baseCost + platformFee;
 
     const { error } = await supabase
       .from('api_usage')
@@ -32,10 +32,11 @@ export class MonetizationService {
         user_id: userId,
         provider,
         service,
-        base_cost: cost,
+        base_cost: baseCost,
         platform_fee: platformFee,
         total_cost: totalCost,
-        tokens_used: tokens,
+        tokens_used: tokensUsed,
+        metadata: metadata || {},
         usage_date: new Date().toISOString()
       }]);
 
@@ -44,7 +45,7 @@ export class MonetizationService {
       throw error;
     }
 
-    return { baseCost: cost, platformFee, totalCost };
+    return { baseCost, platformFee, totalCost, tokensUsed };
   }
 
   // Get user's API key for a specific provider
@@ -72,13 +73,19 @@ export class MonetizationService {
   }
 
   // Get usage summary for a user
-  static async getUserUsage(userId: string, period: 'day' | 'week' | 'month' = 'month') {
-    const { data, error } = await supabase
+  static async getUserUsage(userId: string, period: 'day' | 'week' | 'month' = 'month', provider?: string) {
+    let query = supabase
       .from('api_usage')
-      .select('provider, service, base_cost, platform_fee, total_cost, tokens_used, usage_date')
+      .select('provider, service, base_cost, platform_fee, total_cost, tokens_used, usage_date, metadata')
       .eq('user_id', userId)
       .gte('usage_date', this.getStartDate(period))
       .order('usage_date', { ascending: false });
+
+    if (provider) {
+      query = query.eq('provider', provider);
+    }
+
+    const { data, error } = await query;
 
     if (error) {
       console.error('Error fetching user usage:', error);
@@ -90,6 +97,33 @@ export class MonetizationService {
     const totalCost = data.reduce((sum, item) => sum + item.total_cost, 0);
     const totalTokens = data.reduce((sum, item) => sum + item.tokens_used, 0);
 
+    // Group by provider for detailed breakdown
+    const providerBreakdown: Record<string, {
+      totalBaseCost: number,
+      totalPlatformFee: number,
+      totalCost: number,
+      totalTokens: number,
+      count: number
+    }> = {};
+
+    data.forEach(item => {
+      if (!providerBreakdown[item.provider]) {
+        providerBreakdown[item.provider] = {
+          totalBaseCost: 0,
+          totalPlatformFee: 0,
+          totalCost: 0,
+          totalTokens: 0,
+          count: 0
+        };
+      }
+      
+      providerBreakdown[item.provider].totalBaseCost += item.base_cost;
+      providerBreakdown[item.provider].totalPlatformFee += item.platform_fee;
+      providerBreakdown[item.provider].totalCost += item.total_cost;
+      providerBreakdown[item.provider].totalTokens += item.tokens_used;
+      providerBreakdown[item.provider].count++;
+    });
+
     return {
       usage: data,
       summary: {
@@ -98,6 +132,36 @@ export class MonetizationService {
         totalCost,
         totalTokens,
         count: data.length
+      },
+      providerBreakdown
+    };
+  }
+
+  // Get usage statistics for dashboard
+  static async getUserUsageStats(userId: string) {
+    const now = new Date();
+    const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+    const oneWeekAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+
+    const [monthly, weekly, daily] = await Promise.all([
+      this.getUserUsage(userId, 'month'),
+      this.getUserUsage(userId, 'week'),
+      this.getUserUsage(userId, 'day')
+    ]);
+
+    return {
+      monthly,
+      weekly,
+      daily,
+      stats: {
+        totalMonthlyCost: monthly.summary.totalCost,
+        totalWeeklyCost: weekly.summary.totalCost,
+        totalDailyCost: daily.summary.totalCost,
+        tokensThisMonth: monthly.summary.totalTokens,
+        usageCountThisMonth: monthly.summary.count,
+        topProvider: Object.entries(monthly.providerBreakdown).sort(
+          (a, b) => b[1].totalCost - a[1].totalCost
+        )[0]?.[0] || 'None'
       }
     };
   }
@@ -133,10 +197,11 @@ export const trackAIServiceUsage = async (
   service: string,
   inputTokens: number,
   outputTokens: number,
-  baseCost: number
+  baseCost: number,
+  metadata?: Record<string, any>
 ) => {
   // Calculate costs based on token usage
-  const cost = baseCost; // Simplified - in reality, cost depends on tokens used
+  const totalTokens = inputTokens + outputTokens;
   
-  return await MonetizationService.recordUsage(userId, provider, service, cost, inputTokens + outputTokens);
+  return await MonetizationService.recordUsage(userId, provider, service, baseCost, totalTokens, metadata);
 };
