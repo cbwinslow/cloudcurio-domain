@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Menu, Package, BookOpen, Search, Database, Settings, BarChart3, User } from 'lucide-react';
+import { Menu, Package, BookOpen, Search, Database, Settings, BarChart3, User, Cloud } from 'lucide-react';
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,6 +23,7 @@ export function Navigation() {
     { name: 'Knowledge Base', href: '/knowledge-base', icon: Database },
     { name: 'API Keys', href: '/api-keys', icon: Settings },
     { name: 'Settings', href: '/settings', icon: User },
+    { name: 'Cloud Demo', href: '/demo/cloud-components', icon: Cloud },
   ];
 
   return (

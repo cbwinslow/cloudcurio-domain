@@ -1,12 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { AICard, AICardContent, AICardDescription, AICardHeader, AICardTitle } from '@/components/ui/ai-card';
 import { AIBadge } from '@/components/ui/ai-badge';
+import { CloudScene } from '@/components/visual/clouds';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Search, Database, Code, Sparkles, Brain, Zap } from 'lucide-react';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted">
+    <CloudScene density="moderate" speed="slow">
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <section className="mb-16 text-center">
@@ -125,6 +126,6 @@ export default function HomePage() {
           </div>
         </section>
       </div>
-    </div>
+    </CloudScene>
   );
 }
