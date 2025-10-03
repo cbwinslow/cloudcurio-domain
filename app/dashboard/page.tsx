@@ -3,8 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { AICard, AICardContent, AICardDescription, AICardHeader, AICardTitle } from '@/components/ui/ai-card';
+import { AIBadge } from '@/components/ui/ai-badge';
 import { Progress } from '@/components/ui/progress';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -20,7 +20,10 @@ import {
   DollarSign,
   Zap,
   ExternalLink,
-  Activity
+  Activity,
+  User,
+  ArrowRight,
+  Sparkles
 } from 'lucide-react';
 import { MonetizationService } from '@/lib/monetization/service';
 
@@ -143,70 +146,73 @@ export default function DashboardPage() {
   return (
     <div className="container py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold">Welcome to CloudCurio.cc</h1>
-        <p className="text-muted-foreground mt-2">
+        <div className="flex items-center gap-2 mb-2">
+          <h1 className="text-3xl font-bold">Welcome back, {user.email?.split('@')[0]}</h1>
+          <Sparkles className="h-5 w-5 text-primary" />
+        </div>
+        <p className="text-muted-foreground">
           Your AI-powered research and knowledge management platform
         </p>
       </div>
 
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Monthly Cost</CardTitle>
+        <AICard variant="analytics" className="border">
+          <AICardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <AICardTitle className="text-sm font-medium">Monthly Cost</AICardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
+          </AICardHeader>
+          <AICardContent>
             <div className="text-2xl font-bold">
               {loadingStats ? '...' : `${usageStats?.totalMonthlyCost.toFixed(2) || '0.00'}`}
             </div>
             <p className="text-xs text-muted-foreground">
               {loadingStats ? 'Loading...' : `+${usageStats?.totalWeeklyCost.toFixed(2)} from last week`}
             </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">API Usage</CardTitle>
+          </AICardContent>
+        </AICard>
+        <AICard variant="analytics" className="border">
+          <AICardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <AICardTitle className="text-sm font-medium">API Usage</AICardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
+          </AICardHeader>
+          <AICardContent>
             <div className="text-2xl font-bold">
               {loadingStats ? '...' : usageStats?.usageCountThisMonth || 0}
             </div>
             <p className="text-xs text-muted-foreground">
               {loadingStats ? 'Loading...' : 'requests this month'}
             </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Tokens Used</CardTitle>
+          </AICardContent>
+        </AICard>
+        <AICard variant="analytics" className="border">
+          <AICardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <AICardTitle className="text-sm font-medium">Tokens Used</AICardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
+          </AICardHeader>
+          <AICardContent>
             <div className="text-2xl font-bold">
               {loadingStats ? '...' : (usageStats?.tokensThisMonth || 0).toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground">
               {loadingStats ? 'Loading...' : 'this month'}
             </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Top Provider</CardTitle>
+          </AICardContent>
+        </AICard>
+        <AICard variant="analytics" className="border">
+          <AICardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <AICardTitle className="text-sm font-medium">Top Provider</AICardTitle>
             <Zap className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
+          </AICardHeader>
+          <AICardContent>
             <div className="text-2xl font-bold">
               {loadingStats ? '...' : usageStats?.topProvider || 'None'}
             </div>
             <p className="text-xs text-muted-foreground">
               {loadingStats ? 'Loading...' : 'by usage'}
             </p>
-          </CardContent>
-        </Card>
+          </AICardContent>
+        </AICard>
       </div>
 
       {/* Tools Grid */}
@@ -215,25 +221,38 @@ export default function DashboardPage() {
           const Icon = tool.icon;
           return (
             <Link key={tool.href} href={tool.href}>
-              <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
-                <CardHeader>
+              <AICard 
+                className="hover:shadow-md transition-shadow cursor-pointer h-full border"
+                variant={
+                  tool.title.includes('Research') ? 'research' : 
+                  tool.title.includes('Blog') || tool.title.includes('Editor') ? 'blog' : 
+                  tool.title.includes('Knowledge') ? 'knowledge' : 
+                  'analytics'
+                }
+              >
+                <AICardHeader>
                   <div className="flex justify-between items-start">
                     <div className="flex items-center space-x-2">
                       <Icon className="h-5 w-5 text-primary" />
-                      <CardTitle>{tool.title}</CardTitle>
+                      <AICardTitle>{tool.title}</AICardTitle>
                     </div>
-                    <Badge variant={tool.status === 'active' ? 'default' : tool.status === 'beta' ? 'secondary' : 'outline'}>
+                    <AIBadge variant={
+                      tool.status === 'active' ? 'default' : 
+                      tool.status === 'beta' ? 'secondary' : 
+                      'outline'
+                    }>
                       {tool.status.replace('-', ' ')}
-                    </Badge>
+                    </AIBadge>
                   </div>
-                  <CardDescription>{tool.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
+                  <AICardDescription>{tool.description}</AICardDescription>
+                </AICardHeader>
+                <AICardContent>
                   <Button variant="outline" className="w-full">
                     Launch Tool
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
-                </CardContent>
-              </Card>
+                </AICardContent>
+              </AICard>
             </Link>
           );
         })}
@@ -241,14 +260,14 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Getting Started */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Getting Started</CardTitle>
-            <CardDescription>
+        <AICard variant="blog" className="border">
+          <AICardHeader>
+            <AICardTitle>Getting Started</AICardTitle>
+            <AICardDescription>
               Follow these steps to get the most out of CloudCurio
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </AICardDescription>
+          </AICardHeader>
+          <AICardContent>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
                 <div className="bg-primary text-primary-foreground rounded-full h-6 w-6 flex items-center justify-center text-xs font-bold mt-0.5">1</div>
@@ -272,21 +291,24 @@ export default function DashboardPage() {
                 </div>
               </div>
             </div>
-            <Button className="mt-6 w-full" asChild>
-              <Link href="/api-keys">Get Started</Link>
+            <Button className="mt-6 w-full gap-2" asChild>
+              <Link href="/api-keys">
+                <Sparkles className="h-4 w-4" />
+                Get Started
+              </Link>
             </Button>
-          </CardContent>
-        </Card>
+          </AICardContent>
+        </AICard>
 
         {/* Recent Activity */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-            <CardDescription>
+        <AICard variant="knowledge" className="border">
+          <AICardHeader>
+            <AICardTitle>Recent Activity</AICardTitle>
+            <AICardDescription>
               Your latest interactions with CloudCurio tools
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </AICardDescription>
+          </AICardHeader>
+          <AICardContent>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -317,8 +339,8 @@ export default function DashboardPage() {
                 <span className="text-sm text-muted-foreground">4 days ago</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </AICardContent>
+        </AICard>
       </div>
     </div>
   );

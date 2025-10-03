@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Menu, Package, BookOpen, Search, Database, Settings, BarChart3, User } from 'lucide-react';
 
 export function Navigation() {
@@ -52,6 +53,7 @@ export function Navigation() {
         </nav>
 
         <div className="flex items-center space-x-4">
+          <ThemeToggle />
           {user ? (
             <div className="flex items-center space-x-2">
               <span className="hidden md:inline text-sm">{user.email}</span>
@@ -100,6 +102,9 @@ export function Navigation() {
                   <span>{item.name}</span>
                 </Link>
               ))}
+            </div>
+            <div className="mt-4 flex justify-center">
+              <ThemeToggle />
             </div>
           </div>
         </div>

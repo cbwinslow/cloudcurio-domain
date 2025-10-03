@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { AICard, AICardContent, AICardDescription, AICardFooter, AICardHeader, AICardTitle } from '@/components/ui/ai-card';
+import { AIBadge } from '@/components/ui/ai-badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { useAuth } from '@/components/auth/AuthProvider';
@@ -175,7 +175,10 @@ For more information on this topic, readers might want to explore related subjec
   return (
     <div className="container py-8 max-w-4xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold">Blog Editor</h1>
+        <h1 className="text-3xl font-bold flex items-center gap-2">
+          <Sparkles className="h-6 w-6 text-primary" />
+          Blog Editor
+        </h1>
         <p className="text-muted-foreground">
           Create and manage your blog posts with AI assistance
         </p>
@@ -189,15 +192,15 @@ For more information on this topic, readers might want to explore related subjec
         </TabsList>
 
         <TabsContent value="editor" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Write Your Blog Post</CardTitle>
-              <CardDescription>
+          <AICard variant="blog">
+            <AICardHeader>
+              <AICardTitle>Write Your Blog Post</AICardTitle>
+              <AICardDescription>
                 Create your content with rich formatting options
-              </CardDescription>
-            </CardHeader>
+              </AICardDescription>
+            </AICardHeader>
             <form onSubmit={handleSubmit}>
-              <CardContent className="space-y-6">
+              <AICardContent className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="title">Title</Label>
                   <Input
@@ -289,7 +292,7 @@ For more information on this topic, readers might want to explore related subjec
                   </div>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {tags.map((tag, index) => (
-                      <Badge key={index} variant="secondary" className="cursor-pointer flex items-center">
+                      <AIBadge key={index} variant="blog" className="cursor-pointer flex items-center">
                         {tag}
                         <button 
                           type="button" 
@@ -299,12 +302,12 @@ For more information on this topic, readers might want to explore related subjec
                           <span className="sr-only">Remove</span>
                           ×
                         </button>
-                      </Badge>
+                      </AIBadge>
                     ))}
                   </div>
                 </div>
-              </CardContent>
-              <CardFooter className="flex justify-between">
+              </AICardContent>
+              <AICardFooter className="flex justify-between">
                 <Button type="button" variant="outline">
                   <RotateCcw className="h-4 w-4 mr-2" />
                   Save Draft
@@ -331,20 +334,20 @@ For more information on this topic, readers might want to explore related subjec
                     )}
                   </Button>
                 </div>
-              </CardFooter>
+              </AICardFooter>
             </form>
-          </Card>
+          </AICard>
         </TabsContent>
 
         <TabsContent value="ai-gen" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>AI Content Generation</CardTitle>
-              <CardDescription>
+          <AICard variant="blog">
+            <AICardHeader>
+              <AICardTitle>AI Content Generation</AICardTitle>
+              <AICardDescription>
                 Generate content with AI using your specifications
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+              </AICardDescription>
+            </AICardHeader>
+            <AICardContent className="space-y-6">
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label>Generation Settings</Label>
@@ -457,8 +460,8 @@ For more information on this topic, readers might want to explore related subjec
                   />
                 </div>
               </div>
-            </CardContent>
-            <CardFooter>
+            </AICardContent>
+            <AICardFooter>
               <Button 
                 onClick={handleGenerateWithAI} 
                 disabled={isGenerating || !title.trim()}
@@ -476,19 +479,19 @@ For more information on this topic, readers might want to explore related subjec
                   </>
                 )}
               </Button>
-            </CardFooter>
-          </Card>
+            </AICardFooter>
+          </AICard>
         </TabsContent>
 
         <TabsContent value="settings" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>SEO & Publishing Settings</CardTitle>
-              <CardDescription>
+          <AICard variant="blog">
+            <AICardHeader>
+              <AICardTitle>SEO & Publishing Settings</AICardTitle>
+              <AICardDescription>
                 Optimize your post for search engines and publishing
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+              </AICardDescription>
+            </AICardHeader>
+            <AICardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="seoTitle">SEO Title</Label>
                 <Input
@@ -545,8 +548,8 @@ For more information on this topic, readers might want to explore related subjec
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </AICardContent>
+          </AICard>
         </TabsContent>
       </Tabs>
     </div>
