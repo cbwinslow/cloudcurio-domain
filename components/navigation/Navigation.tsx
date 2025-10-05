@@ -33,7 +33,7 @@ export function Navigation() {
           <Link href="/" className="text-xl font-bold flex items-center gap-2">
             <Cloud className="h-6 w-6 text-blue-500" />
             <Cpu className="h-6 w-6 text-green-500" />
-            CloudCurio.cc
+            CloudPuzzles.cc
           </Link>
         </div>
 

@@ -48,14 +48,14 @@ export async function POST(request: NextRequest) {
     const context = RAGService.formatContext(searchResults);
 
     // Create a prompt combining the user query and retrieved context
-    const prompt = `You are an AI assistant for CloudCurio, an AI-powered research and content platform.
+    const prompt = `You are an AI assistant for Cloud Puzzles, an AI-powered research and content platform.
     
     Context information:
     ${context || 'No relevant context found'}
     
     User query: ${query}
     
-    Based on the context provided (or general knowledge if no context is available), provide a helpful response about CloudCurio's features, how to use the platform, or information related to the user's query. Keep your response concise and relevant.`;
+    Based on the context provided (or general knowledge if no context is available), provide a helpful response about Cloud Puzzles's features, how to use the platform, or information related to the user's query. Keep your response concise and relevant.`;
 
     // Get response from OpenAI
     const response = await openai.createChatCompletion({

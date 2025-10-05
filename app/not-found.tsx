@@ -35,7 +35,7 @@ export default function NotFound() {
             <Button size="lg" variant="outline" className="gap-2" asChild>
               <Link href="/search">
                 <Search className="h-4 w-4" />
-                Search CloudCurio
+                Search Cloud Puzzles
               </Link>
             </Button>
           </div>

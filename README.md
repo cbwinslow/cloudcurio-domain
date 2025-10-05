@@ -1,6 +1,6 @@
-# CloudCurio.cc
+# CloudPuzzles.cc
 
-CloudCurio.cc is an advanced AI-powered research and content generation platform that combines multiple AI tools with a sophisticated blog system, deep research capabilities, and knowledge management features.
+CloudPuzzles.cc is an advanced AI-powered research and content generation platform that combines multiple AI tools with a sophisticated blog system, deep research capabilities, and knowledge management features.
 
 ## Features
 
@@ -27,8 +27,8 @@ CloudCurio.cc is an advanced AI-powered research and content generation platform
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/cloudcurio.cc.git
-cd cloudcurio.cc
+git clone https://github.com/your-username/cloudpuzzles.cc.git
+cd cloudpuzzles.cc
 ```
 
 2. Install dependencies:

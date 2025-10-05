@@ -1,6 +1,6 @@
-# CloudCurio.cc Design System
+# CloudPuzzles.cc Design System
 
-This document outlines the design system and theme configuration for CloudCurio.cc, an AI-powered research and content generation platform.
+This document outlines the design system and theme configuration for CloudPuzzles.cc, an AI-powered research and content generation platform.
 
 ## Theme Configuration
 

@@ -46,7 +46,7 @@ export default function SignUpPage() {
         <CardHeader className="text-center">
           <CardTitle>Create an Account</CardTitle>
           <CardDescription>
-            Join CloudCurio.cc to access research tools and knowledge base
+            Join CloudPuzzles.cc to access research tools and knowledge base
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

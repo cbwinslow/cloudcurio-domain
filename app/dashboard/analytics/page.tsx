@@ -295,7 +295,7 @@ export default function AnalyticsPage() {
             <CardHeader>
               <CardTitle>Top Services</CardTitle>
               <CardDescription>
-                Most used CloudCurio services
+                Most used Cloud Puzzles services
               </CardDescription>
             </CardHeader>
             <CardContent>

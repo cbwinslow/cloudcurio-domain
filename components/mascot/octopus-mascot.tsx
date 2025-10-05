@@ -60,7 +60,7 @@ const OctopusMascot: React.FC<OctopusMascotProps> = ({
             "Psst... click me for cyber wisdom!",
             "Need help navigating the digital ocean?",
             "I've indexed ALL the documentation!",
-            "Ask me anything about CloudCurio!",
+            "Ask me anything about Cloud Puzzles!",
             "Beep boop... processing infinite knowledge...",
             "My tentacles can access any API!",
             "RAG powers: ACTIVATED!",
@@ -132,7 +132,7 @@ const OctopusMascot: React.FC<OctopusMascotProps> = ({
         const responses = [
           "Processing your query through my distributed neural network... *tentacles wiggle* ...the answer lies in the intersection of documentation vectors. Try exploring the API keys section for more information.",
           "Fascinating question! My cephalopod brain (more powerful than any human CPU) suggests checking the research tools. They're quite... tentacularly designed.",
-          "Ah, I sense this relates to your CloudCurio experience. Have you tried consulting the knowledge base? It's indexed with my RAG powers!",
+          "Ah, I sense this relates to your Cloud Puzzles experience. Have you tried consulting the knowledge base? It's indexed with my RAG powers!",
           "In my vast experience (and I HAVE vast experience), this issue often resolves with a combination of API key validation and vector database alignment. Would you like me to elaborate?",
           "Beep! Boop! Just kidding, I don't beep. I make more of a... splish-splash sound. Regarding your question: The documentation speaks of such matters in ancient scrolls (PDF format).",
           "*consults with other dimensions via quantum tentacles* ...the wisdom you seek is contained within the blog editor's arcane properties. Have you tried the AI generation tab?",
@@ -406,7 +406,7 @@ const OctopusMascot: React.FC<OctopusMascotProps> = ({
                       value={inputMessage}
                       onChange={(e) => setInputMessage(e.target.value)}
                       onKeyPress={handleKeyPress}
-                      placeholder="Ask CthulhuPus anything about CloudCurio..."
+                      placeholder="Ask CthulhuPus anything about Cloud Puzzles..."
                       className={`resize-none ${
                         theme === 'cyberpunk' 
                           ? 'bg-black border-green-500/30 text-green-400 placeholder:text-green-700' 
@@ -431,7 +431,7 @@ const OctopusMascot: React.FC<OctopusMascotProps> = ({
                     <Button 
                       variant="outline" 
                       size="sm"
-                      onClick={() => setInputMessage("How do I get started with CloudCurio?")}
+                      onClick={() => setInputMessage("How do I get started with Cloud Puzzles?")}
                       className={`h-6 text-xs ${
                         theme === 'cyberpunk' 
                           ? 'border-green-500/30 text-green-400 hover:bg-green-500/20' 
