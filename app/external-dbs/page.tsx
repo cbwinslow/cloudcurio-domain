@@ -162,7 +162,7 @@ export default function ExternalDBPage() {
               External Database Connections
             </h1>
             <p className="text-muted-foreground mt-2">
-              Connect your own databases to CloudCurio for advanced integration
+              Connect your own databases to Cloud Puzzles for advanced integration
             </p>
           </div>
           <Button onClick={() => setIsAdding(true)}>
@@ -178,7 +178,7 @@ export default function ExternalDBPage() {
           <CardHeader>
             <CardTitle>Add New Database Connection</CardTitle>
             <CardDescription>
-              Connect to your external database to integrate with CloudCurio tools
+              Connect to your external database to integrate with Cloud Puzzles tools
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleAddConnection}>
@@ -376,12 +376,12 @@ export default function ExternalDBPage() {
             <CardHeader>
               <CardTitle>No External Databases</CardTitle>
               <CardDescription>
-                Connect your own database to enhance CloudCurio with your data
+                Connect your own database to enhance Cloud Puzzles with your data
               </CardDescription>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                Add a connection to PostgreSQL, MySQL, or MongoDB to integrate your data with CloudCurio's AI tools.
+                Add a connection to PostgreSQL, MySQL, or MongoDB to integrate your data with Cloud Puzzles's AI tools.
               </p>
               <Button onClick={() => setIsAdding(true)}>
                 <Plus className="h-4 w-4 mr-2" />
@@ -399,7 +399,7 @@ export default function ExternalDBPage() {
           About External Database Connections
         </h3>
         <p className="text-sm text-muted-foreground mt-2">
-          Connect your own databases to CloudCurio to enhance your AI tools with your private data. 
+          Connect your own databases to Cloud Puzzles to enhance your AI tools with your private data.
           This allows for advanced RAG (Retrieval Augmented Generation) capabilities, 
           custom knowledge bases built from your data, and personalized AI models trained on your information.
         </p>

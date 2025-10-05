@@ -18,7 +18,7 @@ export default function HomePage() {
             </AIBadge>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">
-            CloudCurio.cc
+            CloudPuzzles.cc
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Advanced research tools, AI-powered content generation, and knowledge management platform
@@ -109,7 +109,7 @@ export default function HomePage() {
               Ready to enhance your research workflow?
             </h2>
             <p className="text-muted-foreground mb-6">
-              Join CloudCurio.cc today and unlock the power of AI-assisted research and knowledge management.
+              Join CloudPuzzles.cc today and unlock the power of AI-assisted research and knowledge management.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button size="lg" className="gap-2" asChild>

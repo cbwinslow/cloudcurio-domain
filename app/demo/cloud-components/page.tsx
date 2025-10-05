@@ -48,7 +48,7 @@ export default function CloudDemoPage() {
             Cloud Components Demo
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A showcase of all the beautiful cloud-themed components in CloudCurio.cc
+            A showcase of all the beautiful cloud-themed components in CloudPuzzles.cc
           </p>
         </div>
 
@@ -272,7 +272,7 @@ export default function CloudDemoPage() {
             <AICardContent>
               <h2 className="text-2xl font-bold mb-4">Ready to Float with Clouds?</h2>
               <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Experience the full power of CloudCurio.cc with our cloud-themed interface that makes research feel like floating on air.
+                Experience the full power of CloudPuzzles.cc with our cloud-themed interface that makes research feel like floating on air.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <Button size="lg" asChild>

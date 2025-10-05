@@ -40,7 +40,7 @@ export default function ChatPage() {
     {
       id: '1',
       role: 'assistant',
-      content: 'Hello! I\'m your CloudCurio assistant. I can help answer questions about the platform, blog posts, research tools, and more. What would you like to know?',
+      content: 'Hello! I\'m your Cloud Puzzles assistant. I can help answer questions about the platform, blog posts, research tools, and more. What would you like to know?',
       timestamp: new Date(),
     }
   ]);
@@ -144,12 +144,12 @@ export default function ChatPage() {
 
     // Check if the query relates to blog posts
     if (lowerQuery.includes('blog') || lowerQuery.includes('post')) {
-      return `Based on information from our blog posts, CloudCurio offers AI-powered content generation with customizable settings. You can generate posts by specifying length, tone, detail level, and target audience. The platform also supports SEO optimization with custom titles and descriptions.`;
+      return `Based on information from our blog posts, Cloud Puzzles offers AI-powered content generation with customizable settings. You can generate posts by specifying length, tone, detail level, and target audience. The platform also supports SEO optimization with custom titles and descriptions.`;
     }
     
     // Check if the query relates to research tools
     if (lowerQuery.includes('research') || lowerQuery.includes('deep')) {
-      return `CloudCurio's deep research tool allows you to conduct AI-powered research with source citations. The tool can search across various sources, summarize findings, and provide clickable citations to original sources.`;
+      return `Cloud Puzzles's deep research tool allows you to conduct AI-powered research with source citations. The tool can search across various sources, summarize findings, and provide clickable citations to original sources.`;
     }
     
     // Check if the query relates to knowledge base
@@ -159,11 +159,11 @@ export default function ChatPage() {
     
     // Check if the query relates to external databases
     if (lowerQuery.includes('database') || lowerQuery.includes('connect')) {
-      return `CloudCurio supports connecting your own databases (PostgreSQL, MySQL, MongoDB) to enhance the platform with your private data. This enables advanced RAG capabilities, custom knowledge bases, and personalized AI models trained on your information.`;
+      return `Cloud Puzzles supports connecting your own databases (PostgreSQL, MySQL, MongoDB) to enhance the platform with your private data. This enables advanced RAG capabilities, custom knowledge bases, and personalized AI models trained on your information.`;
     }
     
     // Default response
-    return `I found information related to your query. CloudCurio.cc is an AI-powered platform that includes tools for research, content generation, knowledge management, and more. You can use the platform to create AI-generated blog posts, conduct deep research, manage knowledge bases, and connect your own databases for enhanced RAG capabilities.`;
+    return `I found information related to your query. CloudPuzzles.cc is an AI-powered platform that includes tools for research, content generation, knowledge management, and more. You can use the platform to create AI-generated blog posts, conduct deep research, manage knowledge bases, and connect your own databases for enhanced RAG capabilities.`;
   };
 
   // Available models based on user's API keys
@@ -274,7 +274,7 @@ export default function ChatPage() {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about CloudCurio features, blog content, research tools..."
+                  placeholder="Ask about Cloud Puzzles features, blog content, research tools..."
                   className="flex-1"
                   disabled={isLoading}
                 />

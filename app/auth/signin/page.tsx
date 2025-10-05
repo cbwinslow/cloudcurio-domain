@@ -37,7 +37,7 @@ export default function SignInPage() {
     <div className="container flex h-screen items-center justify-center">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle>Sign In to CloudCurio.cc</CardTitle>
+          <CardTitle>Sign In to CloudPuzzles.cc</CardTitle>
           <CardDescription>
             Access your research tools and knowledge base
           </CardDescription>

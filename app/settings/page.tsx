@@ -56,7 +56,7 @@ export default function SettingsPage() {
           Account Settings
         </h1>
         <p className="text-muted-foreground mt-2">
-          Manage your CloudCurio account preferences
+          Manage your Cloud Puzzles account preferences
         </p>
       </div>
 

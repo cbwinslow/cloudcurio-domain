@@ -319,7 +319,7 @@ export default function DashboardPage() {
             <AICardDescription className={isCyberpunk ? "text-green-700" : ""}>
               {isCyberpunk 
                 ? "FOLLOW THESE STEPS TO INITIALIZE YOUR CLOUDCURIO SYSTEM" 
-                : "Follow these steps to get the most out of CloudCurio"}
+                : "Follow these steps to get the most out of Cloud Puzzles"}
             </AICardDescription>
           </AICardHeader>
           <AICardContent>
@@ -403,7 +403,7 @@ export default function DashboardPage() {
             <AICardDescription className={isCyberpunk ? "text-green-700" : ""}>
               {isCyberpunk 
                 ? "YOUR LATEST INTERACTIONS WITH CLOUDCURIO TOOLS" 
-                : "Your latest interactions with CloudCurio tools"}
+                : "Your latest interactions with Cloud Puzzles tools"}
             </AICardDescription>
           </AICardHeader>
           <AICardContent>

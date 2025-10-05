@@ -23,8 +23,8 @@ import { useAppTheme } from '@/lib/theme-manager';
 const mockBlogPosts = [
   {
     id: 1,
-    title: 'Getting Started with AI Research in CloudCurio',
-    excerpt: 'Learn how to leverage CloudCurio\'s AI tools for deeper, more comprehensive research.',
+    title: 'Getting Started with AI Research in Cloud Puzzles',
+    excerpt: 'Learn how to leverage Cloud Puzzles\'s AI tools for deeper, more comprehensive research.',
     date: '2025-01-15',
     author: 'Jane Smith',
     readTime: '5 min read',
@@ -60,7 +60,7 @@ const mockBlogPosts = [
   {
     id: 4,
     title: 'Advanced Vector Search Techniques',
-    excerpt: 'Unlock the power of semantic search with CloudCurio\'s vector database capabilities.',
+    excerpt: 'Unlock the power of semantic search with Cloud Puzzles\'s vector database capabilities.',
     date: '2025-01-01',
     author: 'Sarah Williams',
     readTime: '12 min read',
@@ -71,7 +71,7 @@ const mockBlogPosts = [
   },
   {
     id: 5,
-    title: 'Connecting External Databases to CloudCurio',
+    title: 'Connecting External Databases to Cloud Puzzles',
     excerpt: 'Guide to integrating your own PostgreSQL, MySQL, and MongoDB databases.',
     date: '2024-12-28',
     author: 'Michael Chen',
@@ -127,7 +127,7 @@ export default function BlogPage() {
               <span className="glitch-text">BLOG // CLOUDCURIO.CC</span>
             </>
           ) : (
-            'CloudCurio Blog'
+            'Cloud Puzzles Blog'
           )}
         </h1>
         <p className={`text-xl ${isCyberpunk ? 'text-green-400' : 'text-muted-foreground'} max-w-2xl mx-auto`}>

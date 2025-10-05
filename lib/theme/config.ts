@@ -1,13 +1,13 @@
-// CloudCurio Theme Configuration
-// This file defines the design system and theme for CloudCurio.cc
+// Cloud Puzzles Theme Configuration
+// This file defines the design system and theme for CloudPuzzles.cc
 
 // Color Palette
 export const colors = {
   primary: {
     DEFAULT: 'hsl(var(--primary))',
     foreground: 'hsl(var(--primary-foreground))',
-    light: 'hsl(221, 83%, 63%)', // Lighter blue
-    dark: 'hsl(221, 83%, 43%)',  // Darker blue
+    light: 'hsl(260, 83%, 63%)', // Lighter purple
+    dark: 'hsl(260, 83%, 43%)',  // Darker purple
   },
   secondary: {
     DEFAULT: 'hsl(var(--secondary))',
@@ -107,10 +107,10 @@ export const animations = {
   slow: '500ms',
 };
 
-// Brand Identity for CloudCurio
+// Brand Identity for Cloud Puzzles
 export const brand = {
-  name: 'CloudCurio',
-  tagline: 'AI-Powered Research & Content Generation Platform',
+  name: 'Cloud Puzzles',
+  tagline: 'AI-Powered Puzzle & Content Generation Platform',
   colors: {
     primary: colors.primary.DEFAULT,
     secondary: colors.secondary.DEFAULT,

@@ -11,7 +11,7 @@ import OctopusMascot from '@/components/mascot/octopus-mascot';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'CloudCurio.cc - AI-Powered Research Platform',
+  title: 'CloudPuzzles.cc - AI-Powered Research Platform',
   description: 'Advanced research tools, blog, and knowledge management platform powered by AI',
 };
 

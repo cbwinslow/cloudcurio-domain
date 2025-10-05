@@ -115,7 +115,7 @@ export default function APIKeysPage() {
               API Key Management
             </h1>
             <p className="text-muted-foreground mt-2">
-              Connect your AI service accounts to power CloudCurio tools
+              Connect your AI service accounts to power Cloud Puzzles tools
             </p>
           </div>
           <Button onClick={() => setIsAdding(true)}>
@@ -170,7 +170,7 @@ export default function APIKeysPage() {
           <CardHeader>
             <CardTitle>Add New API Key</CardTitle>
             <CardDescription>
-              Connect an AI service account to use with CloudCurio tools
+              Connect an AI service account to use with Cloud Puzzles tools
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleAddKey}>
@@ -322,7 +322,7 @@ export default function APIKeysPage() {
         <CardHeader>
           <CardTitle>Pricing & Usage</CardTitle>
           <CardDescription>
-            How CloudCurio charges for AI service usage
+            How Cloud Puzzles charges for AI service usage
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -330,7 +330,7 @@ export default function APIKeysPage() {
             <div>
               <h3 className="font-medium mb-2">Usage-Based Pricing</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                CloudCurio adds a small markup to your existing API costs to cover platform services:
+                Cloud Puzzles adds a small markup to your existing API costs to cover platform services:
               </p>
               <ul className="list-disc pl-6 space-y-2 text-sm text-muted-foreground">
                 <li>OpenAI: 20% markup on your usage</li>

@@ -116,7 +116,7 @@ export default function HomePage() {
               READY TO ENHANCE YOUR RESEARCH WORKFLOW?
             </h2>
             <p className="text-green-400 mb-6">
-              Join CloudCurio.cc today and unlock the power of AI-assisted research and knowledge management.
+              Join CloudPuzzles.cc today and unlock the power of AI-assisted research and knowledge management.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button size="lg" className="gap-2 bg-green-600 hover:bg-green-500 text-black" asChild>

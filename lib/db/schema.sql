@@ -1,6 +1,6 @@
 /*
-CloudCurio Database Schema
-This schema defines the tables and relationships for the CloudCurio platform.
+Cloud Puzzles Database Schema
+This schema defines the tables and relationships for the Cloud Puzzles platform.
 */
 
 -- Enable extensions
